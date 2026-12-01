@@ -53,12 +53,13 @@ export function SiteFooter({ footer }: { footer: SiteFooterContent }) {
           <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-10 lg:grid-cols-5 lg:gap-x-4 xl:gap-x-8 lg:gap-y-0 w-full min-w-0">
             {footer.columns.map((column) => {
               const isSocialColumn =
+                column.title.toLowerCase().includes("connect") ||
                 column.title.toLowerCase().includes("follow") ||
                 column.title.toLowerCase().includes("social");
 
               return (
                 <div key={column.title} className="min-w-0">
-                  <h2 className="text-xs sm:text-sm font-medium tracking-[1.4px] xl:tracking-[1.5px] text-white/70 uppercase font-mono truncate">
+                  <h2 className="text-xs sm:text-sm font-medium tracking-[1.4px] xl:tracking-[1.5px] text-white/70 uppercase font-mono">
                     {column.title}
                   </h2>
                   <ul className="mt-4 sm:mt-5 lg:mt-4 xl:mt-6 [overflow-wrap:anywhere] space-y-3 sm:space-y-3.5 xl:space-y-4 text-[13px] sm:text-[14px] font-normal text-white">

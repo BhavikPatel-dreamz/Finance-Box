@@ -378,7 +378,7 @@ export const homeContent: HomeContent = {
         ],
       },
       {
-        title: "Explore",
+        title: "Resources",
         links: [
           { label: "Clients", url: "/clients/" },
           { label: "Agentic AI", url: "/agentic-ai/" },
@@ -394,7 +394,7 @@ export const homeContent: HomeContent = {
         ],
       },
       {
-        title: "Follow us",
+        title: "Connect With Us",
         links: [{ label: "LinkedIn", url: "https://www.linkedin.com/" }],
       },
     ],

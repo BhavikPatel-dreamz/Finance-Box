@@ -110,7 +110,7 @@ type FooterMenus = {
  * Maps WordPress footer menus to the 4 main footer columns:
  * - company-footer (COMPANY_FOOTER) → "Company" column
  * - services-footer (SERVICES_FOOTER) → "Services" column
- * - explore-footer (EXPLORE_FOOTER) → "Explore" column
+ * - explore-footer (EXPLORE_FOOTER) → "Resources" column
  * - support-footer (SUPPORT_FOOTER) → "Support" column
  *
  * When WordPress menus are configured, the items (labels, URLs, targets)
@@ -134,12 +134,15 @@ function footerFromMenus(menus: FooterMenus, fallback: SiteFooterContent): SiteF
 
   const companyCol = buildColumn("Company", menus.company, "company");
   const servicesCol = buildColumn("Services", menus.services, "services");
-  const exploreCol = buildColumn("Explore", menus.explore, "explore");
+  const exploreCol = buildColumn("Resources", menus.explore, "resources");
   const supportCol = buildColumn("Support", menus.support, "support");
 
-  // Keep any social / follow us column from fallback (e.g. LinkedIn)
+  // Keep any social / connect column from fallback (e.g. LinkedIn)
   const socialCol = fallback.columns.find(
-    (col) => col.title.toLowerCase().includes("follow") || col.title.toLowerCase().includes("social")
+    (col) =>
+      col.title.toLowerCase().includes("connect") ||
+      col.title.toLowerCase().includes("follow") ||
+      col.title.toLowerCase().includes("social")
   );
 
   const columns = [companyCol, servicesCol, exploreCol, supportCol];
