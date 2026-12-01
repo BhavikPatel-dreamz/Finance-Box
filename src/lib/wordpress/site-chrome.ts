@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { homeContent, type HomeContent } from "@/content/home";
 import { getMenu, getSettings, getThemeOptions, type NavigationItem, type ThemeOptions } from "@/lib/wordpress/content";
+import { normalizeContactEmail } from "@/lib/wordpress/fields";
 import { siteHref } from "@/lib/wordpress/links";
 
 export type SiteHeaderContent = HomeContent["header"];
@@ -176,7 +177,7 @@ function footerWithThemeOptions(footer: SiteFooterContent, options: ThemeOptions
       ? { url: options.footerLogo.url, alt: options.footerLogo.alt || footer.logo.alt }
       : footer.logo,
     text: options.footerDescription || footer.text,
-    email: options.footerEmail || footer.email,
+    email: normalizeContactEmail(options.footerEmail || footer.email),
     legal: options.footerCopyright || footer.legal,
     columns,
   };

@@ -94,7 +94,7 @@ export function FooterLink({
   const active = !isExternal && isActiveLink(pathname, href);
 
   const baseClasses =
-    `group relative inline-flex items-center gap-2 leading-snug break-words [overflow-wrap:anywhere] max-w-full text-[13px] sm:text-[14px] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-500 focus-visible:rounded pb-1 ${className}`.trim();
+    `group relative inline-flex items-center gap-2 leading-snug [overflow-wrap:anywhere] max-w-full min-w-0 text-[13px] sm:text-[14px] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-500 focus-visible:rounded pb-1 ${className}`.trim();
 
   // Active: green accent color (text-brand-green), font-medium, and 2px green underline with underline-offset-4
   // Inactive: text-white, hover:text-brand-green, font-normal
@@ -104,15 +104,16 @@ export function FooterLink({
     : "text-white hover:text-brand-green font-normal underline decoration-transparent decoration-2 underline-offset-4 hover:decoration-brand-green/60";
 
   if (isExternal) {
+    const opensNewTab = !/^(mailto:|tel:)/i.test(href);
     return (
       <a
         href={href}
-        target="_blank"
-        rel="noopener noreferrer"
+        target={opensNewTab ? "_blank" : undefined}
+        rel={opensNewTab ? "noopener noreferrer" : undefined}
         className={`${baseClasses} ${stateClasses}`}
       >
         {icon}
-        <span className="break-words [overflow-wrap:anywhere]">{label}</span>
+        <span className="min-w-0 [overflow-wrap:anywhere]">{label}</span>
       </a>
     );
   }
@@ -124,7 +125,7 @@ export function FooterLink({
       className={`${baseClasses} ${stateClasses}`}
     >
       {icon}
-      <span className="break-words [overflow-wrap:anywhere]">{label}</span>
+      <span className="min-w-0 [overflow-wrap:anywhere]">{label}</span>
     </Link>
   );
 }

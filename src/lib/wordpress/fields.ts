@@ -97,3 +97,17 @@ export function asObject(value: unknown): Record<string, unknown> | null {
 export function asString(value: unknown, fallback = ""): string {
   return typeof value === "string" ? value : fallback;
 }
+
+const OFFICIAL_EMAIL = "info@financeinabox.com";
+const LEGACY_EMAIL_PATTERN = /^info@financein?abox\.co(?:m)?$/i;
+
+/**
+ * Corrects known legacy/typo variants (e.g. `info@financeinabox.co`,
+ * `info@financeinbox.com`) returned from CMS or fallback config to
+ * `info@financeinabox.com`.
+ */
+export function normalizeContactEmail(email: string): string {
+  const trimmed = email.trim();
+  if (!trimmed) return "";
+  return LEGACY_EMAIL_PATTERN.test(trimmed) ? OFFICIAL_EMAIL : trimmed;
+}

@@ -2,7 +2,7 @@ import { defineSection } from "@/lib/page-builder/types";
 import type { ContactFormSectionFragment } from "@/lib/wordpress/generated/graphql";
 import { ContactFormBlock } from "@/components/contact/contact-sections";
 import { CmsFormLoader, CONTACT_FALLBACK_FIELDS } from "@/components/forms/cms-form-loader";
-import { media, text } from "@/lib/wordpress/fields";
+import { media, normalizeContactEmail, text } from "@/lib/wordpress/fields";
 import { contactUsContent } from "@/content/contact-us";
 
 function parseContactInformation(raw: unknown): { title: string; subtitle: string } {
@@ -49,7 +49,7 @@ export const contactFormSection = defineSection<ContactFormSectionFragment>({
           contactSubtitle: contactInfo.subtitle,
           email: {
             label: "Email",
-            value: text(data.contactEmail) || contactUsContent.formSection.email.value,
+            value: normalizeContactEmail(text(data.contactEmail) || contactUsContent.formSection.email.value),
             icon: "",
           },
           formId: /^\d+$/.test(formId) ? formId : "",

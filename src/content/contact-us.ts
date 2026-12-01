@@ -55,7 +55,7 @@ export const contactUsContent: ContactUsContent = {
     contactSubtitle: "We'd love to hear from you. Here's how you can reach us.",
     email: {
       label: "Email",
-      value: "info@financeinbox.com",
+      value: "info@financeinabox.com",
       icon: "/icons/email.svg",
     },
     formId: "1284",
